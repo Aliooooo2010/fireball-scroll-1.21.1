@@ -52,22 +52,21 @@ public class FireballProjectileRenderer extends EntityRenderer<FireballProjectil
         int blue = Mth.clamp(140 - Math.round(charge * 120), 20, 255);
 
         VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
-        addVertex(consumer, matrix4f, normalMatrix, -0.5f, -0.5f, 0.0f, red, green, blue, 0.0f, 1.0f);
-        addVertex(consumer, matrix4f, normalMatrix, 0.5f, -0.5f, 0.0f, red, green, blue, 1.0f, 1.0f);
-        addVertex(consumer, matrix4f, normalMatrix, 0.5f, 0.5f, 0.0f, red, green, blue, 1.0f, 0.0f);
-        addVertex(consumer, matrix4f, normalMatrix, -0.5f, 0.5f, 0.0f, red, green, blue, 0.0f, 0.0f);
+        addVertex(consumer, lastPose, -0.5f, -0.5f, 0.0f, red, green, blue, 0.0f, 1.0f);
+        addVertex(consumer, lastPose,  0.5f, -0.5f, 0.0f, red, green, blue, 1.0f, 1.0f);
+        addVertex(consumer, lastPose,  0.5f,  0.5f, 0.0f, red, green, blue, 1.0f, 0.0f);
+        addVertex(consumer, lastPose, -0.5f,  0.5f, 0.0f, red, green, blue, 0.0f, 0.0f);
 
         poseStack.popPose();
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
     }
 
-    private void addVertex(VertexConsumer consumer, Matrix4f pose, Matrix3f normal,
+        private void addVertex(VertexConsumer consumer, PoseStack.Pose pose,
                            float x, float y, float z, int r, int g, int b, float u, float v) {
         consumer.addVertex(pose, x, y, z)
                 .setColor(r, g, b, 255)
                 .setUv(u, v)
                 .setOverlay(OverlayTexture.NO_OVERLAY)
                 .setLight(15728880)
-                .setNormal(normal, 0.0f, 1.0f, 0.0f);
-    }
-}
+                .setNormal(pose, 0.0f, 1.0f, 0.0f);
+        }
