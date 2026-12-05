@@ -19,16 +19,32 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-
-      - name: Setup Gradle if missing
+      - name: Create Gradle project files if missing
         run: |
-          if [ ! -f ./gradlew ]; then
-            gradle wrapper --gradle-version 8.10.2
+          if [ ! -f ./settings.gradle ]; then
+            cat << 'EOF' > settings.gradle
+          pluginManagement {
+              repositories {
+                  gradlePluginPortal()
+                  maven { url = 'https://maven.neoforged.net/releases' }
+              }
+          }
+
+          plugins {
+              id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+          }
+
+          rootProject.name = 'fireball-scroll-1.21.1'
+          EOF
           fi
-          chmod +x ./gradlew
 
-      - name: Create build.gradle if missing
-        run: |
+          if [ ! -f ./gradle.properties ]; then
+            cat << 'EOF' > gradle.properties
+          org.gradle.jvmargs=-Xmx3G
+          org.gradle.parallel=true
+          EOF
+          fi
+
           if [ ! -f ./build.gradle ]; then
             cat << 'EOF' > build.gradle
           plugins {
@@ -66,33 +82,12 @@ jobs:
           EOF
           fi
 
-      - name: Create gradle.properties if missing
+      - name: Setup Gradle Wrapper if missing
         run: |
-          if [ ! -f ./gradle.properties ]; then
-            cat << 'EOF' > gradle.properties
-          org.gradle.jvmargs=-Xmx3G
-          org.gradle.parallel=true
-          EOF
+          if [ ! -f ./gradlew ]; then
+            gradle wrapper --gradle-version 8.10.2 --no-daemon
           fi
-
-      - name: Create settings.gradle if missing
-        run: |
-          if [ ! -f ./settings.gradle ]; then
-            cat << 'EOF' > settings.gradle
-          pluginManagement {
-              repositories {
-                  gradlePluginPortal()
-                  maven { url = 'https://maven.neoforged.net/releases' }
-              }
-          }
-
-          plugins {
-              id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
-          }
-
-          rootProject.name = 'fireball-scroll-1.21.1'
-          EOF
-          fi
+          chmod +x ./gradlew
 
       - name: Build Mod JAR
         run: ./gradlew build --no-daemon
