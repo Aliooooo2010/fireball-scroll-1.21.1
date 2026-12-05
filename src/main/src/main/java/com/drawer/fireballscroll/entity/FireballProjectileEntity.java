@@ -113,7 +113,7 @@ public class FireballProjectileEntity extends Projectile {
 
             this.level().explode(
                     this,
-                    LivingEntity.explosionDamageSource(this.level(), this, livingOwner),
+                    this.level().damageSources().explosion(this, livingOwner),
                     null,
                     this.getX(),
                     this.getY(),
