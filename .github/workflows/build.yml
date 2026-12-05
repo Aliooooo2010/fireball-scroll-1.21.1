@@ -31,67 +31,67 @@ jobs:
         run: |
           if [ ! -f ./build.gradle ]; then
             cat << 'EOF' > build.gradle
-plugins {
-    id 'java-library'
-    id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.78'
-}
+          plugins {
+              id 'java-library'
+              id 'maven-publish'
+              id 'net.neoforged.moddev' version '2.0.78'
+          }
 
-tasks.named('wrapper', Wrapper).configure {
-    distributionType = Wrapper.DistributionType.BIN
-}
+          tasks.named('wrapper', Wrapper).configure {
+              distributionType = Wrapper.DistributionType.BIN
+          }
 
-version = '1.0.0'
-group = 'com.drawer.fireballscroll'
+          version = '1.0.0'
+          group = 'com.drawer.fireballscroll'
 
-base {
-    archivesName = 'fireballscroll-1.21.1'
-}
+          base {
+              archivesName = 'fireballscroll-1.21.1'
+          }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+          java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-neoForge {
-    version = '21.1.90'
+          neoForge {
+              version = '21.1.90'
 
-    mods {
-        fireballscroll {
-            sourceSet sourceSets.main
-        }
-    }
-}
+              mods {
+                  fireballscroll {
+                      sourceSet sourceSets.main
+                  }
+              }
+          }
 
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-}
-EOF
+          tasks.withType(JavaCompile).configureEach {
+              options.encoding = 'UTF-8'
+          }
+          EOF
           fi
 
       - name: Create gradle.properties if missing
         run: |
           if [ ! -f ./gradle.properties ]; then
             cat << 'EOF' > gradle.properties
-org.gradle.jvmargs=-Xmx3G
-org.gradle.parallel=true
-EOF
+          org.gradle.jvmargs=-Xmx3G
+          org.gradle.parallel=true
+          EOF
           fi
 
       - name: Create settings.gradle if missing
         run: |
           if [ ! -f ./settings.gradle ]; then
             cat << 'EOF' > settings.gradle
-pluginManagement {
-    repositories {
-        gradlePluginPortal()
-        maven { url = 'https://maven.neoforged.net/releases' }
-    }
-}
+          pluginManagement {
+              repositories {
+                  gradlePluginPortal()
+                  maven { url = 'https://maven.neoforged.net/releases' }
+              }
+          }
 
-plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
-}
+          plugins {
+              id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+          }
 
-rootProject.name = 'fireball-scroll-1.21.1'
-EOF
+          rootProject.name = 'fireball-scroll-1.21.1'
+          EOF
           fi
 
       - name: Build Mod JAR
