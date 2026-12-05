@@ -70,3 +70,4 @@ public class FireballProjectileRenderer extends EntityRenderer<FireballProjectil
                 .setLight(15728880)
                 .setNormal(pose, 0.0f, 1.0f, 0.0f);
         }
+}
