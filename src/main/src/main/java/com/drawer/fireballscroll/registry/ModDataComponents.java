@@ -16,6 +16,11 @@ public class ModDataComponents {
     public static final DeferredRegister<DataComponentType<?>> DATA_COMPONENTS =
             DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, MOD_ID);
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> CHARGE_PROGRESS =
+            register("charge_progress", builder -> builder
+                    .persistent(Codec.FLOAT)
+                    .networkSynchronized(ByteBufCodecs.FLOAT));
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CHARGES =
             register("charges", builder -> builder
                     .persistent(Codec.INT)
