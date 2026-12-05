@@ -1,0 +1,5 @@
+{
+  "item.fireballscroll.fireball_scroll": "Fireball Scroll",
+  "tooltip.fireballscroll.charge": "Hold Right-Click up to 7.0s to charge power",
+  "tooltip.fireballscroll.current_charge": "Charge: %s%%"
+}
